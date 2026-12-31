@@ -106,7 +106,7 @@
     "rarity": "Limited Edition",
     "image": "images/shady.jpg",
     "icon": "😎"
-  }
+  },
   {
     "id": "s2-001",
     "name": "Banana Splitty",
@@ -286,7 +286,7 @@
     "rarity": "Common",
     "image": "images/nilla.jpg",
     "icon": "🕯️"
-  }
+  },
   {
     "id": "s3-001",
     "name": "Peachy",
@@ -574,7 +574,7 @@
     "rarity": "Limited Edition",
     "image": "images/crown.jpg",
     "icon": "👑"
-  }
+  },
   {
     "id": "s5-001",
     "name": "Poodle",
@@ -817,7 +817,7 @@
     "rarity": "Limited Edition",
     "image": "images/chef-hat.jpg",
     "icon": "👨‍🍳"
-  }
+  },
   {
     "id": "s7-001",
     "name": "Presents",
@@ -997,7 +997,7 @@
     "rarity": "Limited Edition",
     "image": "images/statue-of-liberty.jpg",
     "icon": "🗽"
-  }
+  },
   {
     "id": "s9-001",
     "name": "Blingy Unicorn",
