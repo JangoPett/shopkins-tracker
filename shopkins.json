@@ -107,4 +107,472 @@
     "image": "images/shady.jpg",
     "icon": "😎"
   }
+  {
+    "id": "s2-001",
+    "name": "Banana Splitty",
+    "season": "Season 2",
+    "type": "Fruit & Veg",
+    "rarity": "Common",
+    "image": "images/banana-splitty.jpg",
+    "icon": "🍌"
+  },
+  {
+    "id": "s2-002",
+    "name": "Lee Tea",
+    "season": "Season 2",
+    "type": "Fruit & Veg",
+    "rarity": "Common",
+    "image": "images/lee-tea.jpg",
+    "icon": "🍋"
+  },
+  {
+    "id": "s2-003",
+    "name": "Corny Cob",
+    "season": "Season 2",
+    "type": "Fruit & Veg",
+    "rarity": "Rare",
+    "image": "images/corny-cob.jpg",
+    "icon": "🌽"
+  },
+  {
+    "id": "s2-004",
+    "name": "Broc-Co-Lee",
+    "season": "Season 2",
+    "type": "Fruit & Veg",
+    "rarity": "Common",
+    "image": "images/broc-co-lee.jpg",
+    "icon": "🥦"
+  },
+  {
+    "id": "s2-005",
+    "name": "Melonie Pips",
+    "season": "Season 2",
+    "type": "Fruit & Veg",
+    "rarity": "Rare",
+    "image": "images/melonie-pips.jpg",
+    "icon": "🍉"
+  },
+  {
+    "id": "s2-006",
+    "name": "Cappu-Chino",
+    "season": "Season 2",
+    "type": "Bakery",
+    "rarity": "Common",
+    "image": "images/cappu-chino.jpg",
+    "icon": "☕"
+  },
+  {
+    "id": "s2-007",
+    "name": "Toasty Pop",
+    "season": "Season 2",
+    "type": "Bakery",
+    "rarity": "Common",
+    "image": "images/toasty-pop.jpg",
+    "icon": "🍞"
+  },
+  {
+    "id": "s2-008",
+    "name": "Panne Cake",
+    "season": "Season 2",
+    "type": "Bakery",
+    "rarity": "Rare",
+    "image": "images/panne-cake.jpg",
+    "icon": "🥞"
+  },
+  {
+    "id": "s2-009",
+    "name": "Waffle Sue",
+    "season": "Season 2",
+    "type": "Bakery",
+    "rarity": "Ultra-Rare",
+    "image": "images/waffle-sue.jpg",
+    "icon": "🧇"
+  },
+  {
+    "id": "s2-010",
+    "name": "Donatina",
+    "season": "Season 2",
+    "type": "Sweet Treats",
+    "rarity": "Common",
+    "image": "images/donatina.jpg",
+    "icon": "🍩"
+  },
+  {
+    "id": "s2-011",
+    "name": "Lickety Split",
+    "season": "Season 2",
+    "type": "Sweet Treats",
+    "rarity": "Rare",
+    "image": "images/lickety-split.jpg",
+    "icon": "🍨"
+  },
+  {
+    "id": "s2-012",
+    "name": "Poppy Corn",
+    "season": "Season 2",
+    "type": "Sweet Treats",
+    "rarity": "Ultra-Rare",
+    "image": "images/poppy-corn.jpg",
+    "icon": "🍿"
+  },
+  {
+    "id": "s2-013",
+    "name": "Sneaky Wedge",
+    "season": "Season 2",
+    "type": "Shoes",
+    "rarity": "Common",
+    "image": "images/sneaky-wedge.jpg",
+    "icon": "👟"
+  },
+  {
+    "id": "s2-014",
+    "name": "Bootsie",
+    "season": "Season 2",
+    "type": "Shoes",
+    "rarity": "Rare",
+    "image": "images/bootsie.jpg",
+    "icon": "👢"
+  },
+  {
+    "id": "s2-015",
+    "name": "Mop Drops",
+    "season": "Season 2",
+    "type": "Cleaning & Laundry",
+    "rarity": "Common",
+    "image": "images/mop-drops.jpg",
+    "icon": "🧹"
+  },
+  {
+    "id": "s2-016",
+    "name": "Scented Soap",
+    "season": "Season 2",
+    "type": "Cleaning & Laundry",
+    "rarity": "Common",
+    "image": "images/scented-soap.jpg",
+    "icon": "🧼"
+  },
+  {
+    "id": "s2-017",
+    "name": "Baby Puff",
+    "season": "Season 2",
+    "type": "Baby",
+    "rarity": "Common",
+    "image": "images/baby-puff.jpg",
+    "icon": "🍼"
+  },
+  {
+    "id": "s2-018",
+    "name": "Rattle-Babe",
+    "season": "Season 2",
+    "type": "Baby",
+    "rarity": "Ultra-Rare",
+    "image": "images/rattle-babe.jpg",
+    "icon": "👶"
+  },
+  {
+    "id": "s2-019",
+    "name": "Fluffy Baby",
+    "season": "Season 2",
+    "type": "Special Edition",
+    "rarity": "Limited Edition",
+    "image": "images/fluffy-baby.jpg",
+    "icon": "🧸"
+  },
+  {
+    "id": "s2-020",
+    "name": "Nilla",
+    "season": "Season 2",
+    "type": "Homewares",
+    "rarity": "Common",
+    "image": "images/nilla.jpg",
+    "icon": "🕯️"
+  }
+  {
+    "id": "s3-001",
+    "name": "Peachy",
+    "season": "Season 3",
+    "type": "Fruit & Veg",
+    "rarity": "Common",
+    "image": "images/peachy.jpg",
+    "icon": "🍑"
+  },
+  {
+    "id": "s3-002",
+    "name": "Pee Wee Kiwi",
+    "season": "Season 3",
+    "type": "Fruit & Veg",
+    "rarity": "Common",
+    "image": "images/pee-wee-kiwi.jpg",
+    "icon": "🥝"
+  },
+  {
+    "id": "s3-003",
+    "name": "Spinach",
+    "season": "Season 3",
+    "type": "Fruit & Veg",
+    "rarity": "Rare",
+    "image": "images/spinach.jpg",
+    "icon": "🥬"
+  },
+  {
+    "id": "s3-004",
+    "name": "Casper Cap",
+    "season": "Season 3",
+    "type": "Fruit & Veg",
+    "rarity": "Common",
+    "image": "images/casper-cap.jpg",
+    "icon": "🍄"
+  },
+  {
+    "id": "s3-005",
+    "name": "Cheeky Cherries",
+    "season": "Season 3",
+    "type": "Fruit & Veg",
+    "rarity": "Rare",
+    "image": "images/cheeky-cherries.jpg",
+    "icon": "🍒"
+  },
+  {
+    "id": "s3-006",
+    "name": "Croissant",
+    "season": "Season 3",
+    "type": "Bakery",
+    "rarity": "Common",
+    "image": "images/croissant.jpg",
+    "icon": "🥐"
+  },
+  {
+    "id": "s3-007",
+    "name": "Baguette",
+    "season": "Season 3",
+    "type": "Bakery",
+    "rarity": "Common",
+    "image": "images/baguette.jpg",
+    "icon": "🥖"
+  },
+  {
+    "id": "s3-008",
+    "name": "Suzie Sundae",
+    "season": "Season 3",
+    "type": "Sweet Treats",
+    "rarity": "Common",
+    "image": "images/suzie-sundae.jpg",
+    "icon": "🍨"
+  },
+  {
+    "id": "s3-009",
+    "name": "Macca Roon",
+    "season": "Season 3",
+    "type": "Sweet Treats",
+    "rarity": "Rare",
+    "image": "images/macca-roon.jpg",
+    "icon": "🍪"
+  },
+  {
+    "id": "s3-010",
+    "name": "Choccy Frost",
+    "season": "Season 3",
+    "type": "Sweet Treats",
+    "rarity": "Ultra-Rare",
+    "image": "images/choccy-frost.jpg",
+    "icon": "🍫"
+  },
+  {
+    "id": "s3-011",
+    "name": "Hattie Hat",
+    "season": "Season 3",
+    "type": "Hats",
+    "rarity": "Common",
+    "image": "images/hattie-hat.jpg",
+    "icon": "👒"
+  },
+  {
+    "id": "s3-012",
+    "name": "Beanie Boo",
+    "season": "Season 3",
+    "type": "Hats",
+    "rarity": "Rare",
+    "image": "images/beanie-boo.jpg",
+    "icon": "🧢"
+  },
+  {
+    "id": "s3-013",
+    "name": "Stapler",
+    "season": "Season 3",
+    "type": "Stationery",
+    "rarity": "Common",
+    "image": "images/stapler.jpg",
+    "icon": "📎"
+  },
+  {
+    "id": "s3-014",
+    "name": "Ruby Ruler",
+    "season": "Season 3",
+    "type": "Stationery",
+    "rarity": "Rare",
+    "image": "images/ruby-ruler.jpg",
+    "icon": "📏"
+  },
+  {
+    "id": "s3-015",
+    "name": "Fluffy Polish",
+    "season": "Season 3",
+    "type": "Polish",
+    "rarity": "Ultra-Rare",
+    "image": "images/fluffy-polish.jpg",
+    "icon": "💅"
+  },
+  {
+    "id": "s3-016",
+    "name": "Fifi",
+    "season": "Season 3",
+    "type": "Special Edition",
+    "rarity": "Limited Edition",
+    "image": "images/fifi.jpg",
+    "icon": "✨"
+  },
+  {
+    "id": "s4-001",
+    "name": "Broccoli",
+    "season": "Season 4",
+    "type": "Fruit & Veg",
+    "rarity": "Common",
+    "image": "images/broccoli.jpg",
+    "icon": "🥦"
+  },
+  {
+    "id": "s4-002",
+    "name": "Eggplant",
+    "season": "Season 4",
+    "type": "Fruit & Veg",
+    "rarity": "Common",
+    "image": "images/eggplant.jpg",
+    "icon": "🍆"
+  },
+  {
+    "id": "s4-003",
+    "name": "Avocado",
+    "season": "Season 4",
+    "type": "Fruit & Veg",
+    "rarity": "Rare",
+    "image": "images/avocado.jpg",
+    "icon": "🥑"
+  },
+  {
+    "id": "s4-004",
+    "name": "Chilli",
+    "season": "Season 4",
+    "type": "Fruit & Veg",
+    "rarity": "Common",
+    "image": "images/chilli.jpg",
+    "icon": "🌶️"
+  },
+  {
+    "id": "s4-005",
+    "name": "Waffles",
+    "season": "Season 4",
+    "type": "Bakery",
+    "rarity": "Common",
+    "image": "images/waffles.jpg",
+    "icon": "🧇"
+  },
+  {
+    "id": "s4-006",
+    "name": "Pretzel",
+    "season": "Season 4",
+    "type": "Bakery",
+    "rarity": "Rare",
+    "image": "images/pretzel.jpg",
+    "icon": "🥨"
+  },
+  {
+    "id": "s4-007",
+    "name": "Cotton Candy",
+    "season": "Season 4",
+    "type": "Sweet Treats",
+    "rarity": "Ultra-Rare",
+    "image": "images/cotton-candy.jpg",
+    "icon": "🍭"
+  },
+  {
+    "id": "s4-008",
+    "name": "Marshmallow",
+    "season": "Season 4",
+    "type": "Sweet Treats",
+    "rarity": "Common",
+    "image": "images/marshmallow.jpg",
+    "icon": "🍬"
+  },
+  {
+    "id": "s4-009",
+    "name": "Bunny",
+    "season": "Season 4",
+    "type": "Petkins",
+    "rarity": "Common",
+    "image": "images/bunny.jpg",
+    "icon": "🐰"
+  },
+  {
+    "id": "s4-010",
+    "name": "Kitty",
+    "season": "Season 4",
+    "type": "Petkins",
+    "rarity": "Rare",
+    "image": "images/kitty.jpg",
+    "icon": "🐱"
+  },
+  {
+    "id": "s4-011",
+    "name": "Puppy",
+    "season": "Season 4",
+    "type": "Petkins",
+    "rarity": "Common",
+    "image": "images/puppy.jpg",
+    "icon": "🐶"
+  },
+  {
+    "id": "s4-012",
+    "name": "Hamster",
+    "season": "Season 4",
+    "type": "Petkins",
+    "rarity": "Ultra-Rare",
+    "image": "images/hamster.jpg",
+    "icon": "🐹"
+  },
+  {
+    "id": "s4-013",
+    "name": "Cupcake",
+    "season": "Season 4",
+    "type": "Party Time",
+    "rarity": "Common",
+    "image": "images/cupcake-party.jpg",
+    "icon": "🧁"
+  },
+  {
+    "id": "s4-014",
+    "name": "Balloon",
+    "season": "Season 4",
+    "type": "Party Time",
+    "rarity": "Rare",
+    "image": "images/balloon.jpg",
+    "icon": "🎈"
+  },
+  {
+    "id": "s4-015",
+    "name": "Snow Globe",
+    "season": "Season 4",
+    "type": "Homewares",
+    "rarity": "Ultra-Rare",
+    "image": "images/snow-globe.jpg",
+    "icon": "🔮"
+  },
+  {
+    "id": "s4-016",
+    "name": "Crown",
+    "season": "Season 4",
+    "type": "Special Edition",
+    "rarity": "Limited Edition",
+    "image": "images/crown.jpg",
+    "icon": "👑"
+  }
 ]
