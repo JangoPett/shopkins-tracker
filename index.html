@@ -71,6 +71,13 @@
     }
 
     button:hover, select:hover { background: var(--surface-hover); }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    button.primary:hover { filter: brightness(1.08); }
     input[type="text"] { cursor: text; min-width: 190px; flex: 1; }
 
     .stats-bar {
@@ -158,8 +165,29 @@
     .rarity-Rare { background: #2563eb; }
     .rarity-Limited-Edition { background: #d97706; }
 
+    .custom-badge {
+      position: absolute;
+      top: 0.55rem;
+      left: 0.55rem;
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+    }
+
     .card-body { padding: 0.9rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+    .card-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.4rem; }
     .card-title { font-weight: 700; font-size: 1rem; }
+    .delete-custom {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 0 0.25rem;
+      font-size: 0.9rem;
+    }
+    .delete-custom:hover { color: #ef4444; background: transparent; }
     .card-meta { font-size: 0.8rem; color: var(--muted); }
 
     .card-controls {
@@ -195,6 +223,43 @@
       border: 1px dashed var(--border);
       border-radius: var(--radius);
     }
+
+    /* Modal Styles */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 440px;
+      padding: 1.25rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .modal-header h2 { font-size: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.8rem; }
+    .form-group label { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+    .form-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem; }
+    .checkbox-row { display: flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; margin-top: 0.25rem; }
   </style>
 </head>
 <body>
@@ -205,6 +270,7 @@
         <p class="subtitle">Organised by season, team, and rarity — saved automatically in your browser.</p>
       </div>
       <div class="header-actions">
+        <button id="addBtn" class="primary">➕ Add Shopkin</button>
         <button id="themeToggle" title="Toggle Dark/Light Mode">☀️ Light</button>
         <button id="exportBtn" title="Download backup JSON">⬇️ Backup</button>
         <button id="importBtn" title="Restore backup JSON">⬆️ Restore</button>
@@ -258,11 +324,69 @@
     <main class="grid" id="grid"></main>
   </div>
 
+  <!-- Add New Shopkin Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add New Shopkin</h2>
+        <button id="closeModalBtn" aria-label="Close">✕</button>
+      </div>
+      <form id="addForm">
+        <div class="form-group">
+          <label for="newName">Name *</label>
+          <input type="text" id="newName" placeholder="e.g. Cookie Nut" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="newSeason">Season *</label>
+            <input type="text" id="newSeason" list="seasonSuggestions" placeholder="e.g. Season 1" required />
+            <datalist id="seasonSuggestions"></datalist>
+          </div>
+          <div class="form-group">
+            <label for="newType">Type / Team *</label>
+            <input type="text" id="newType" list="typeSuggestions" placeholder="e.g. Bakery" required />
+            <datalist id="typeSuggestions"></datalist>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="newRarity">Rarity</label>
+            <select id="newRarity">
+              <option value="Common">Common</option>
+              <option value="Rare">Rare</option>
+              <option value="Ultra-Rare">Ultra-Rare</option>
+              <option value="Special Edition">Special Edition</option>
+              <option value="Limited Edition">Limited Edition</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="newIcon">Fallback Emoji</label>
+            <input type="text" id="newIcon" placeholder="🛍️" maxlength="4" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="newImage">Image Path or URL (optional)</label>
+          <input type="text" id="newImage" placeholder="images/cookie-nut.jpg" />
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="newOwned" checked />
+          Mark as Owned right away
+        </label>
+        <div class="form-actions">
+          <button type="button" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="primary">Save Shopkin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY = "shopkins_tracker_state_v1";
+    const CUSTOM_KEY = "shopkins_tracker_custom_v1";
     const THEME_KEY = "shopkins_tracker_theme";
 
-    let items = [];
+    let baseItems = [];
+    let customItems = JSON.parse(localStorage.getItem(CUSTOM_KEY) || "[]");
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
 
     const grid = document.getElementById("grid");
@@ -272,6 +396,14 @@
     const rarityFilter = document.getElementById("rarityFilter");
     const statusFilter = document.getElementById("statusFilter");
     const themeToggle = document.getElementById("themeToggle");
+
+    // Modal elements
+    const addModal = document.getElementById("addModal");
+    const addForm = document.getElementById("addForm");
+
+    function allItems() {
+      return [...baseItems, ...customItems];
+    }
 
     // Theme setup
     function applyTheme(theme) {
@@ -290,22 +422,56 @@
       updateStats();
     }
 
+    function saveCustomItems() {
+      localStorage.setItem(CUSTOM_KEY, JSON.stringify(customItems));
+      refreshFilters();
+      updateStats();
+      render();
+    }
+
     function getItemState(id) {
       if (!state[id]) state[id] = { owned: false, wishlist: false, duplicates: 0 };
       return state[id];
     }
 
-    function populateFilter(selectEl, values) {
+    function populateSelect(selectEl, label, values) {
+      const prev = selectEl.value;
       const unique = [...new Set(values)].sort();
+      selectEl.innerHTML = `<option value="">${label}</option>`;
       unique.forEach(val => {
         const opt = document.createElement("option");
         opt.value = val;
         opt.textContent = val;
         selectEl.appendChild(opt);
       });
+      if (unique.includes(prev)) selectEl.value = prev;
+    }
+
+    function populateDatalist(listId, values) {
+      const dl = document.getElementById(listId);
+      dl.innerHTML = "";
+      [...new Set(values)].sort().forEach(val => {
+        const opt = document.createElement("option");
+        opt.value = val;
+        dl.appendChild(opt);
+      });
+    }
+
+    function refreshFilters() {
+      const items = allItems();
+      const seasons = items.map(i => i.season);
+      const types = items.map(i => i.type);
+      const rarities = items.map(i => i.rarity);
+
+      populateSelect(seasonFilter, "All Seasons", seasons);
+      populateSelect(typeFilter, "All Types / Teams", types);
+      populateSelect(rarityFilter, "All Rarities", rarities);
+      populateDatalist("seasonSuggestions", seasons);
+      populateDatalist("typeSuggestions", types);
     }
 
     function updateStats() {
+      const items = allItems();
       const total = items.length;
       let owned = 0, wish = 0, dup = 0;
       items.forEach(item => {
@@ -325,6 +491,7 @@
     }
 
     function render() {
+      const items = allItems();
       const q = searchInput.value.trim().toLowerCase();
       const sFilter = seasonFilter.value;
       const tFilter = typeFilter.value;
@@ -347,7 +514,7 @@
       grid.innerHTML = "";
 
       if (!filtered.length) {
-        grid.innerHTML = `<div class="empty-state">No Shopkins match those filters. Try clearing a search or filter above.</div>`;
+        grid.innerHTML = `<div class="empty-state">No Shopkins match those filters. Try clearing a search or click <strong>+ Add Shopkin</strong> to add one.</div>`;
         return;
       }
 
@@ -356,16 +523,21 @@
         const card = document.createElement("article");
         card.className = `card ${st.owned ? "is-owned" : ""}`;
         const rarityClass = "rarity-" + item.rarity.replace(/\s+/g, "-");
+        const isCustom = item.id.startsWith("custom-");
 
         card.innerHTML = `
           <div class="img-box">
-            <img src="${item.image}" alt="${item.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            ${isCustom ? `<span class="custom-badge">Custom</span>` : ""}
+            <img src="${item.image || ""}" alt="${item.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
             <span class="img-fallback" style="display:none;">${item.icon || "🛍️"}</span>
             <span class="rarity-badge ${rarityClass}">${item.rarity}</span>
           </div>
           <div class="card-body">
             <div>
-              <div class="card-title">${item.name}</div>
+              <div class="card-title-row">
+                <div class="card-title">${item.name}</div>
+                ${isCustom ? `<button class="delete-custom" title="Remove custom Shopkin">🗑</button>` : ""}
+              </div>
               <div class="card-meta">${item.season} · ${item.type}</div>
             </div>
             <div class="card-controls">
@@ -388,6 +560,16 @@
             </div>
           </div>
         `;
+
+        if (isCustom) {
+          card.querySelector(".delete-custom").addEventListener("click", () => {
+            if (!confirm(`Remove "${item.name}" from your custom list?`)) return;
+            customItems = customItems.filter(c => c.id !== item.id);
+            delete state[item.id];
+            saveState();
+            saveCustomItems();
+          });
+        }
 
         card.querySelector('[data-action="own"]').addEventListener("click", () => {
           st.owned = !st.owned;
@@ -414,9 +596,38 @@
       });
     }
 
-    // Export / Import backups
+    // Modal handlers
+    function openModal() { addModal.classList.add("open"); document.getElementById("newName").focus(); }
+    function closeModal() { addModal.classList.remove("open"); addForm.reset(); document.getElementById("newOwned").checked = true; }
+
+    document.getElementById("addBtn").addEventListener("click", openModal);
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("cancelModalBtn").addEventListener("click", closeModal);
+    addModal.addEventListener("click", (e) => { if (e.target === addModal) closeModal(); });
+
+    addForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("newName").value.trim();
+      const season = document.getElementById("newSeason").value.trim();
+      const type = document.getElementById("newType").value.trim();
+      const rarity = document.getElementById("newRarity").value;
+      const icon = document.getElementById("newIcon").value.trim() || "🛍️";
+      const image = document.getElementById("newImage").value.trim();
+      const owned = document.getElementById("newOwned").checked;
+
+      const id = "custom-" + Date.now();
+      customItems.unshift({ id, name, season, type, rarity, image, icon });
+      state[id] = { owned, wishlist: false, duplicates: 0 };
+
+      saveState();
+      saveCustomItems();
+      closeModal();
+    });
+
+    // Export / Import backups (includes both progress state AND custom items)
     document.getElementById("exportBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const payload = { state, customItems };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "shopkins-backup.json";
@@ -433,8 +644,15 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          state = JSON.parse(reader.result);
-          saveState(); render();
+          const parsed = JSON.parse(reader.result);
+          if (parsed.state && Array.isArray(parsed.customItems)) {
+            state = parsed.state;
+            customItems = parsed.customItems;
+          } else {
+            state = parsed;
+          }
+          saveState();
+          saveCustomItems();
         } catch {
           alert("Could not read that backup file.");
         }
@@ -454,10 +672,8 @@
         return res.json();
       })
       .then(data => {
-        items = data;
-        populateFilter(seasonFilter, items.map(i => i.season));
-        populateFilter(typeFilter, items.map(i => i.type));
-        populateFilter(rarityFilter, items.map(i => i.rarity));
+        baseItems = data;
+        refreshFilters();
         updateStats();
         render();
       })
