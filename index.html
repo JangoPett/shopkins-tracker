@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shopkins Collection Tracker</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ec4899" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Shopkins" />
   <style>
     :root {
       --bg: #0f172a;
@@ -849,6 +854,13 @@
       .catch(() => {
         grid.innerHTML = `<div class="empty-state">Could not load <code>shopkins.json</code>. Make sure both files are in the same folder on GitHub Pages (or run via a local server).</div>`;
       });
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
